@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="paperboy_rounds" name="Paperboy Rounds" isExecutable="true">
+    <bpmn:startEvent id="start_event" name="Start Rounds">
+      <bpmn:outgoing>flow1</bpmn:outgoing>
+    </bpmn:startEvent>    <bpmn:task id="get_papers" name="Get Papers from Company">
+      <bpmn:incoming>flow1</bpmn:incoming>
+      <bpmn:outgoing>flow2</bpmn:outgoing>
+    </bpmn:task>    <bpmn:task id="deliver_papers" name="Deliver Papers">
+      <bpmn:incoming>flow2</bpmn:incoming>
+      <bpmn:outgoing>flow3</bpmn:outgoing>
+    </bpmn:task>    <bpmn:task id="collect_payment" name="Collect Payment">
+      <bpmn:incoming>flow4</bpmn:incoming>
+      <bpmn:outgoing>flow5</bpmn:outgoing>
+    </bpmn:task>    <bpmn:exclusiveGateway id="exclusive_gateway" name="Payment Received?">
+      <bpmn:incoming>flow3</bpmn:incoming>
+      <bpmn:outgoing>flow4</bpmn:outgoing>
+      <bpmn:outgoing>flow6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>    <bpmn:endEvent id="end_event" name="End Rounds">
+      <bpmn:incoming>flow5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="flow1" name="None" sourceRef="start_event" targetRef="get_papers" />
+    <bpmn:sequenceFlow id="flow2" name="None" sourceRef="get_papers" targetRef="deliver_papers" />
+    <bpmn:sequenceFlow id="flow3" name="None" sourceRef="deliver_papers" targetRef="exclusive_gateway" />
+    <bpmn:sequenceFlow id="flow4" name="Yes" sourceRef="exclusive_gateway" targetRef="collect_payment" />
+    <bpmn:sequenceFlow id="flow5" name="None" sourceRef="collect_payment" targetRef="end_event" />
+    <bpmn:sequenceFlow id="flow6" name="No" sourceRef="exclusive_gateway" targetRef="deliver_papers" />
+  </bpmn:process>
+</bpmn:definitions>

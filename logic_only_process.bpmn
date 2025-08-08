@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="ExpenseReportProcess" name="Expense Report Process" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1" />
+    <bpmn:task id="SubmitExpenseReport" name="Submit Expense Report" />
+    <bpmn:task id="ReviewExpenseReport" name="Review Expense Report" />
+    <bpmn:task id="ProcessPayment" name="Process Payment" />
+    <bpmn:task id="ReviseExpenseReport" name="Revise Expense Report" />
+    <bpmn:endEvent id="EndEvent_1" />
+    <bpmn:sequenceFlow id="flow1" sourceRef="StartEvent_1" targetRef="SubmitExpenseReport" />
+    <bpmn:sequenceFlow id="flow2" sourceRef="SubmitExpenseReport" targetRef="ReviewExpenseReport" />
+    <bpmn:sequenceFlow id="flow3" sourceRef="ReviewExpenseReport" targetRef="ProcessPayment" />
+    <bpmn:sequenceFlow id="flow4" sourceRef="ProcessPayment" targetRef="EndEvent_1" />
+    <bpmn:sequenceFlow id="flow5" sourceRef="ReviewExpenseReport" targetRef="ReviseExpenseReport" />
+    <bpmn:sequenceFlow id="flow6" sourceRef="ReviseExpenseReport" targetRef="SubmitExpenseReport" />
+  </bpmn:process>
+</bpmn:definitions>

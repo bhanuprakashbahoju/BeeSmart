@@ -1,0 +1,9 @@
+# In: ./.gitignore
+
+# Environment
+.venv/
+.env
+
+# Python
+__pycache__/
+*.pyc

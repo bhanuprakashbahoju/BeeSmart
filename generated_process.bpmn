@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" 
+             targetNamespace="http://bpmn.io/schema/bpmn">
+  <process id="process_expense_approval" name="Expense Approval Process" isExecutable="true">
+    <startEvent id="start_event" />
+    <task id="task_submit_expense" name="Submit Expense Report" />
+    <task id="task_approve_expense" name="Approve Expense Report" />
+    <endEvent id="end_event" />
+    <sequenceFlow id="flow_submit_to_approve" sourceRef="task_submit_expense" targetRef="task_approve_expense" />
+    <sequenceFlow id="flow_start_to_submit" sourceRef="start_event" targetRef="task_submit_expense" />
+    <sequenceFlow id="flow_approve_to_end" sourceRef="task_approve_expense" targetRef="end_event" />
+  </process>
+</definitions>
